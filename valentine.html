@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Maria 💗</title>
+
+  <style>
+    :root{
+      --bg1:#0b0f19;
+      --bg2:#120a1a;
+      --pink:#ff4da6;
+      --rose:#ff5f7a;
+      --violet:#8b5cf6;
+      --mint:#34d399;
+
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+
+      --shadow: 0 30px 100px rgba(0,0,0,.55);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      overflow:hidden;
+      background:
+        radial-gradient(900px 700px at 15% 25%, rgba(255,77,166,.25), transparent 55%),
+        radial-gradient(900px 700px at 85% 25%, rgba(139,92,246,.22), transparent 55%),
+        radial-gradient(900px 700px at 50% 90%, rgba(255,95,122,.18), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:grid;
+      place-items:center;
+      padding:32px;
+    }
+
+    /* subtle grain */
+    .grain{
+      position:fixed; inset:0;
+      pointer-events:none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      opacity:.35;
+      z-index:0;
+    }
+
+    /* floating hearts */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      bottom:-60px;
+      opacity:.75;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,.35));
+      animation: floatUp linear infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes floatUp{
+      0%   { transform: translate3d(0,0,0) scale(.95) rotate(-10deg); opacity:0; }
+      12%  { opacity:.85; }
+      55%  { transform: translate3d(18px,-58vh,0) scale(1.05) rotate(10deg); opacity:.9; }
+      100% { transform: translate3d(-14px,-120vh,0) scale(1.18) rotate(18deg); opacity:0; }
+    }
+
+    /* Desktop/laptop layout */
+    .wrap{
+      width:min(1100px, 94vw);
+      position:relative;
+      z-index:1;
+    }
+
+    .card{
+      position:relative;
+      border-radius:30px;
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(650px 240px at 18% 18%, rgba(255,77,166,.55), transparent 60%),
+        radial-gradient(650px 240px at 82% 12%, rgba(139,92,246,.55), transparent 60%),
+        radial-gradient(650px 240px at 50% 110%, rgba(255,95,122,.35), transparent 65%);
+      filter: blur(16px);
+      opacity:.55;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .content{
+      position:relative;
+      z-index:1;
+      padding:34px 34px 28px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    @media (max-width: 860px){
+      .content{ grid-template-columns: 1fr; }
+    }
+
+    .left{
+      display:grid;
+      gap:16px;
+      align-content:start;
+    }
+
+    .right{
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+      padding:18px 18px 14px;
+      display:grid;
+      align-content:start;
+      gap:12px;
+    }
+
+    .topline{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+      user-select:none;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+
+    .dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      background: linear-gradient(180deg, var(--pink), var(--violet));
+      box-shadow: 0 0 0 6px rgba(255,77,166,.18);
+    }
+
+    .mini{
+      color:var(--muted);
+      font-size:13px;
+      letter-spacing:.2px;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(34px, 3.2vw, 54px);
+      line-height:1.04;
+      letter-spacing:-.8px;
+    }
+
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: clamp(16px, 1.6vw, 18px);
+      line-height:1.6;
+      max-width: 62ch;
+    }
+
+    .question{
+      display:grid;
+      gap:10px;
+      padding:18px 16px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+    }
+
+    .question strong{
+      font-size: clamp(20px, 1.9vw, 24px);
+      letter-spacing:-.2px;
+    }
+
+    .btnrow{
+      position:relative;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      min-height:66px;
+      padding-top:4px;
+    }
+
+    .btn{
+      border:0;
+      border-radius:999px;
+      padding:14px 18px;
+      font-weight:900;
+      font-size:16px;
+      cursor:pointer;
+      min-width: 180px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.35);
+      transition: transform .14s ease, filter .15s ease, box-shadow .2s ease;
+      user-select:none;
+    }
+    .btn:active{ transform: scale(.98); }
+
+    #yesBtn{
+      color:#06121a;
+      background: linear-gradient(180deg, rgba(52,211,153,1), rgba(16,185,129,1));
+    }
+    #yesBtn:hover{
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 22px 70px rgba(0,0,0,.45);
+    }
+
+    #noBtn{
+      color: rgba(255,255,255,.92);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      position:absolute;
+      left: 204px;
+      top: 4px;
+      transition:
+        left 1.05s cubic-bezier(.2,.8,.2,1),
+        top  1.05s cubic-bezier(.2,.8,.2,1),
+        transform .25s ease,
+        filter .25s ease;
+      backdrop-filter: blur(10px);
+    }
+    #noBtn:hover{ filter: brightness(1.1); }
+
+    .rightTitle{
+      font-weight:900;
+      letter-spacing:.2px;
+      color: rgba(255,255,255,.86);
+      margin:0;
+      font-size: 14px;
+      text-transform: uppercase;
+      opacity:.9;
+    }
+
+    .rightText{
+      margin:0;
+      color: rgba(255,255,255,.72);
+      line-height:1.6;
+      font-size: 14.5px;
+    }
+
+    .footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      color: rgba(255,255,255,.55);
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+
+    .signature{
+      font-weight:800;
+      color: rgba(255,255,255,.70);
+      letter-spacing:.2px;
+    }
+
+    /* overlay */
+    .overlay{
+      position:fixed; inset:0;
+      display:none;
+      place-items:center;
+      padding:18px;
+      background: rgba(0,0,0,.62);
+      z-index:3;
+    }
+
+    .modal{
+      width:min(1100px, 94vw);
+      border-radius:30px;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 40px 140px rgba(0,0,0,.65);
+      overflow:hidden;
+      position:relative;
+      animation: pop .22s ease;
+    }
+    @keyframes pop{
+      from{ transform: scale(.96); opacity:0; }
+      to{ transform: scale(1); opacity:1; }
+    }
+
+    .modalGlow{
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(740px 270px at 20% 0%, rgba(255,77,166,.55), transparent 60%),
+        radial-gradient(740px 270px at 80% 20%, rgba(139,92,246,.55), transparent 60%),
+        radial-gradient(740px 270px at 50% 110%, rgba(52,211,153,.22), transparent 65%);
+      filter: blur(18px);
+      opacity:.6;
+      pointer-events:none;
+    }
+
+    .modalInner{
+      position:relative;
+      z-index:1;
+      padding:24px;
+      display:grid;
+      gap:14px;
+      text-align:center;
+    }
+
+    .bigTitle{
+      margin:0;
+      font-size: clamp(24px, 2.4vw, 36px);
+      letter-spacing:-.4px;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.86);
+      font-weight:900;
+      font-size: 13px;
+      justify-content:center;
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    .photo{
+      width:100%;
+      max-height: 520px;
+      object-fit: cover;
+      border-radius: 24px;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: 0 26px 80px rgba(0,0,0,.55);
+    }
+
+    .modalText{
+      margin:0 auto;
+      max-width: 60ch;
+      color: rgba(255,255,255,.88);
+      line-height:1.6;
+      font-size: 18px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+
+    .closeRow{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:2px;
+    }
+
+    .close{
+      border:0;
+      border-radius:999px;
+      padding:12px 16px;
+      font-weight:900;
+      cursor:pointer;
+      background: rgba(255,255,255,.92);
+      color:#0b1220;
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+      transition: transform .14s ease, filter .15s ease;
+      min-width: 160px;
+    }
+    .close:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+
+    @media (prefers-reduced-motion: reduce){
+      .heart{ animation:none; }
+      .modal{ animation:none; }
+      #noBtn{ transition:none; }
+      #yesBtn:hover{ transform:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="grain"></div>
+
+  <!-- keep these files in the same folder: photo.png, yay.mp3 -->
+  <audio id="yaySound" src="yay.mp3" preload="auto"></audio>
+
+  <div class="wrap">
+    <section class="card" aria-label="Valentine page">
+      <div class="content">
+        <div class="left">
+          <div class="topline">
+            <div class="pill"><span class="dot"></span> private note</div>
+            <div class="mini">for Maria ✶</div>
+          </div>
+
+          <h1>Maria, can I ask you something? 💗</h1>
+
+          <p class="sub">hmmmmm???</p>
+
+          <div class="question">
+            <strong>Will you be my Valentine?</strong>
+          </div>
+
+          <div class="btnrow" id="btnArea">
+            <button class="btn" id="yesBtn">Yes 💚</button>
+            <button class="btn" id="noBtn" aria-label="No button">No 🙈</button>
+          </div>
+
+          <div class="footer">
+            <div>Tip: try to click “No” 😅</div>
+            <div class="signature">from Ilyas</div>
+          </div>
+        </div>
+
+        <div class="right" aria-label="Side panel">
+          <p class="rightTitle">A small question</p>
+          <p class="rightText">No pressure 😄</p>
+          <p class="rightText" style="opacity:.8">(Also… good luck pressing “No”.)</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- YES OVERLAY -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-label="Yes modal">
+      <div class="modalGlow"></div>
+      <div class="modalInner">
+        <h2 class="bigTitle">I knew you’d say yes 💘</h2>
+
+        <span class="tag">sorry I took so long</span>
+
+        <img class="photo" src="photo.png" alt="Photo">
+
+        <p class="modalText">yayyyyyy.</p>
+
+        <div class="closeRow">
+          <button class="close" id="closeBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts
+    const heartsWrap = document.getElementById("hearts");
+    const heartChars = ["💖","💗","💘","💝","💕","❤️"];
+
+    function spawnHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+
+      const left = Math.random() * 100;
+      const size = 14 + Math.random() * 22;
+      const dur  = 5.2 + Math.random() * 6.2;
+      const delay = Math.random() * 1.2;
+
+      h.style.left = left + "vw";
+      h.style.fontSize = size + "px";
+      h.style.animationDuration = dur + "s";
+      h.style.animationDelay = delay + "s";
+
+      heartsWrap.appendChild(h);
+      setTimeout(() => h.remove(), (dur + delay) * 1000);
+    }
+
+    for(let i=0;i<12;i++) spawnHeart();
+    setInterval(spawnHeart, 360);
+
+    // YES overlay + sound
+    const yesBtn = document.getElementById("yesBtn");
+    const overlay = document.getElementById("overlay");
+    const closeBtn = document.getElementById("closeBtn");
+    const yay = document.getElementById("yaySound");
+
+    yesBtn.addEventListener("click", async () => {
+      try{
+        yay.currentTime = 0;
+        await yay.play();
+      }catch(e){}
+      overlay.style.display = "grid";
+      overlay.setAttribute("aria-hidden", "false");
+    });
+
+    function closeOverlay(){
+      overlay.style.display = "none";
+      overlay.setAttribute("aria-hidden", "true");
+    }
+    closeBtn.addEventListener("click", closeOverlay);
+    overlay.addEventListener("click", (e) => { if(e.target === overlay) closeOverlay(); });
+
+    // NO button: stays on screen, moves slower/longer, avoids edges
+    const noBtn = document.getElementById("noBtn");
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    function moveNoButton(){
+      const pad = 22;
+      const vw = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+      const vh = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+      const rect = noBtn.getBoundingClientRect();
+
+      const maxX = vw - rect.width - pad;
+      const maxY = vh - rect.height - pad;
+
+      const x = clamp(Math.random() * maxX, pad, maxX);
+      const y = clamp(Math.random() * maxY, pad, maxY);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transform = "translateY(-1px)";
+      setTimeout(() => (noBtn.style.transform = "translateY(0)"), 250);
+    }
+
+    // Place "No" button near "Yes" on load (desktop-friendly)
+    window.addEventListener("load", () => {
+      const vw = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+      noBtn.style.left = Math.min(420, vw - 240) + "px";
+      noBtn.style.top = "4px";
+    });
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); moveNoButton(); });
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, {passive:false});
+  </script>
+</body>
+</html>
